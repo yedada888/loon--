@@ -1,0 +1,19 @@
+#!name = WiFi万能钥匙去广告
+#!desc = 拦截开屏/信息流广告：百度百青藤、腾讯广点通、万能钥匙自有广告域名
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/57/34/81/57348145-2ce1-de06-eea8-ca656bc1ebb0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+#!version = 1.0.0
+
+[Rule]
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,bgg.baidu.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN-SUFFIX,wkanx.com,REJECT
+DOMAIN,ios-wsba.51y5.net,REJECT
+DOMAIN,dcmdae.51y5.net,REJECT
+DOMAIN,dcmdaa.51y5.net,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN,mssdk.volces.com,REJECT
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
