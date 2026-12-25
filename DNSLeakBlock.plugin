@@ -1,0 +1,19 @@
+#!name=DNS防泄露
+#!desc=拦截常见 HTTPDNS 与第三方 DoH，强制走 Loon 的 DNS 框架
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Shield.png
+#!author=Muse
+#!version=1.0.0
+
+[Rule]
+DOMAIN-SUFFIX,httpdns.aliyuncs.com,REJECT
+DOMAIN-SUFFIX,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns.push.heytapmobi.com,REJECT
+DOMAIN,httpdns.push.oppomobile.com,REJECT
+DOMAIN-SUFFIX,httpdns.bytedance.com,REJECT
+DOMAIN-SUFFIX,httpdns.snssdk.com,REJECT
+DOMAIN,doh.pub,REJECT
+DOMAIN,dns.google,REJECT
+DOMAIN,cloudflare-dns.com,REJECT
+DOMAIN,one.one.one.one,REJECT
+DOMAIN,dns.quad9.net,REJECT
+DOMAIN-SUFFIX,doh.opendns.com,REJECT
