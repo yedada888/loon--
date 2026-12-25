@@ -1,7 +1,7 @@
 #!name=小蚕惠生活去广告
 #!desc=拦截小蚕开屏广告 SDK（穿山甲/优量汇/快手/Sigmob/阿里妈妈/百度联盟）
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 #!author=Muse
-#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Shield.png
 #!version=1.0.0
 
 [Rule]

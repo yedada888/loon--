@@ -1,6 +1,6 @@
 #!name=DNS防泄露
 #!desc=拦截常见 HTTPDNS 与第三方 DoH，强制走 Loon 的 DNS 框架
-#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Shield.png
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 #!author=Muse
 #!version=1.0.0
 
