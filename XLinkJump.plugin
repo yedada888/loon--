@@ -9,7 +9,6 @@
 ^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/search\?(?:[^#]*&)?q=([^&#]+)(?:[&#].*)?$ 302 twitter://search?query=$1
 ^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/hashtag\/([^/?#]+)(?:[?#].*)?$ 302 twitter://search?query=%23$1
 ^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/messages(?:[/?#].*)?$ 302 twitter://messages
-^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?!(?:home|explore|notifications|messages|search|compose|login|signup|settings|i|intent|hashtag|privacy|tos|about|download|jobs|help)(?:[/?#]|$))([A-Za-z0-9_]{1,15})(?:[/?#].*)?$ 302 twitter://user?screen_name=$1
 ^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/?(?:home)?(?:[?#].*)?$ 302 twitter://timeline
 
 [MitM]
