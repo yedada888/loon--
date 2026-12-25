@@ -1,8 +1,8 @@
-#!name=小蚕惠生活去广告
-#!desc=拦截小蚕开屏广告 SDK（穿山甲/优量汇/快手/Sigmob/阿里妈妈/百度联盟）
+#!name = 小蚕惠生活去广告
+#!desc = 拦截小蚕开屏广告 SDK（穿山甲/优量汇/快手/Sigmob/阿里妈妈/百度联盟）
 #!icon = https://placehold.co/256x256/ff8c00/ffffff/png?text=%E5%B0%8F%E8%9A%95
-#!author=Muse
-#!version=1.0.0
+#!author = Muse
+#!version = 1.0.0
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT

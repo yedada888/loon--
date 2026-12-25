@@ -1,8 +1,8 @@
-#!name=X链接跳转App
-#!desc=网页 X 链接跳转到 X App（同步自圈X x.snippet）
+#!name = X链接跳转App
+#!desc = 网页 X 链接跳转到 X App（同步自圈X x.snippet）
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/48/49/d3484936-afa9-2221-710e-468a8ce83cc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
-#!author=Muse
-#!version=2.0.0
+#!author = Muse
+#!version = 2.0.0
 
 [Rewrite]
 ^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/(\d+)(?:\/[^?#]*)?(?:[?#].*)?$ 302 twitter://status?id=$1
