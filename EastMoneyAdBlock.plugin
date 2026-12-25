@@ -1,6 +1,6 @@
 #!name = 东方财富去广告
 #!desc = 转换版: bduserlog/js4/same 拦截 + emdcadvertise 重写,补 MITM 主机名。
-#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EastMoney.png
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/EastMoney.png
 #!version = 2.0.0
 #!author = Muse
 

@@ -1,0 +1,12 @@
+#!name = 拼多多打卡
+#!desc = 圈X版转换（ZenmoFeiShi v1.2.0），自动获取CK，每日08:18打卡
+#!author = TG@ZenMoFiShi
+
+[Script]
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=pdddk-loon.js, tag=拼多多打卡CK1, requires-body=false
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=pdddk-loon.js, tag=拼多多打卡CK2, requires-body=false
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=pdddk-loon.js, tag=拼多多打卡CK3, requires-body=false
+cron "18 8 * * *" script-path=pdddk-loon.js, tag=拼多多打卡, timeout=60
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
