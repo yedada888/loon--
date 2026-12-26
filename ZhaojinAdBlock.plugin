@@ -1,0 +1,12 @@
+#!name = 找金去广告
+#!desc = 移除找金开屏/弹窗广告
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/44/3e/fc/443efc84-a37f-cd4c-8a29-13648d96473a/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/api\.zhaojinapp\.com:8030\/Common\.svc\/APPADStart/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/api\.zhaojinapp\.com:8030\/Common\.svc\/APPADPopPps/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/i\.zhaojinapp\.com\/Common\/Certificate\/2608260917436161\.jpg(?:\?.*)?$/i then reject_img(200)
+
+[MITM]
+hostname = api.zhaojinapp.com, i.zhaojinapp.com
