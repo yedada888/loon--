@@ -1,0 +1,15 @@
+#!name = X链接跳转App
+#!desc = 网页 X 链接直接跳转到 X App（新版重写语法）
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/48/49/d3484936-afa9-2221-710e-468a8ce83cc0/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/(\d+)/ as m then redirect(302, "twitter://status?id=${m.1}")
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/i\/web\/status\/(\d+)/ as m then redirect(302, "twitter://status?id=${m.1}")
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/search\?(?:[^#]*&)?q=([^&#]+)/ as m then redirect(302, "twitter://search?query=${m.1}")
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/hashtag\/([^/?#]+)/ as m then redirect(302, "twitter://search?query=%23${m.1}")
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/messages/ then redirect(302, "twitter://messages")
+request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/?(?:home)?(?:[?#].*)?$/ then redirect(302, "twitter://timeline")
+
+[MITM]
+hostname = x.com, www.x.com, mobile.x.com, twitter.com, www.twitter.com, mobile.twitter.com
