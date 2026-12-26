@@ -1,0 +1,13 @@
+#!name = 万年历去广告
+#!desc = 拦截万年历的穿山甲与神马SSP广告（抓包实测）
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d5/82/40/d582407d-e4fc-20c0-7db9-d9ce89a411fe/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/120x120bb.jpg
+
+[Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,hc-ssp.sm.cn,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,domob.cn,REJECT
+DOMAIN-SUFFIX,jxdouliang.com,REJECT
+DOMAIN-SUFFIX,qiezibenpao.com,REJECT
+DOMAIN-SUFFIX,bayescom.com,REJECT
