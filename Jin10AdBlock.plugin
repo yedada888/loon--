@@ -1,0 +1,13 @@
+#!name = 金十数据去广告
+#!desc = 移除开屏/横幅/弹窗/浮窗广告（拦截 jad-api 广告接口，参考可莉版思路）
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/ad/d3abadba-b56b-61bd-8fd8-6a9e87f1ace1/AppIcon_lgd-0-0-1x_U007epad-0-11-0-sRGB-85-220.png/512x512bb.jpg
+
+[Rule]
+DOMAIN,jad-api.jin10.com,REJECT
+
+[Rewrite]
+^https:\/\/jad-api\.jin10\.com\/ - reject-200
+
+[MITM]
+hostname = jad-api.jin10.com
