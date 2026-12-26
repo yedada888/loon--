@@ -1,0 +1,24 @@
+#!name = 金十数据去广告
+#!desc = 移除开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告。
+#!author = 可莉🅥（镜像转换）
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/ad/d3abadba-b56b-61bd-8fd8-6a9e87f1ace1/AppIcon_lgd-0-0-1x_U007epad-0-11-0-sRGB-85-220.png/512x512bb.jpg
+
+[Rewrite]
+# 广告接口 - 开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告
+request if ${url} ~= /^https:\/\/jad-api\.jin10\.com\/ad\d\//i then reject_dict(200)
+
+# 搜索 - 大家都在搜、横幅
+request if ${url} ~= /^https:\/\/common-open-api\.jin10\.com\/configuration\/getById\?id=1493$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/search-open-api\.jin10\.com\/search\/getHotWords$/i then reject_dict(200)
+
+# 搜索 - 最热文章
+request if ${url} ~= /^https:\/\/cdn\.jin10\.com\/json\/index\/hits_rank\.json\?/i then reject_dict(200)
+
+# 搜索 - 热门数据
+request if ${url} ~= /^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/hot$/i then reject_dict(200)
+
+# 信息流
+request if ${url} ~= /^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\?/i then reject_dict(200)
+
+[MITM]
+hostname = jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com
