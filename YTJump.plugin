@@ -1,0 +1,11 @@
+#!name = YouTube链接跳转App
+#!desc = Safari打开YouTube链接直接跳转油管App（证书签名版可用）
+#!author = bb
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2a/6e/2d/2a6e2d1e-9c9a-8f5e-4d3c-2b1a0f9e8d7c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+
+[Script]
+http-request ^https?:\/\/(www\.|m\.)?youtube\.com\/ script-path=https://raw.githubusercontent.com/yedada888/loon--/main/ytjump.js, timeout=10, tag=YouTube跳转
+http-request ^https?:\/\/youtu\.be\/ script-path=https://raw.githubusercontent.com/yedada888/loon--/main/ytjump.js, timeout=10, tag=YouTube跳转短链
+
+[MitM]
+hostname = www.youtube.com, m.youtube.com, youtube.com, youtu.be

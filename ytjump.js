@@ -1,0 +1,10 @@
+const url = $request.url;
+let target = null;
+let m;
+if ((m = url.match(/youtube\.com\/watch\?[^#]*v=([\w-]+)/))) target = "youtube://www.youtube.com/watch?v=" + m[1];
+else if ((m = url.match(/youtu\.be\/([\w-]+)/))) target = "youtube://www.youtube.com/watch?v=" + m[1];
+else if ((m = url.match(/youtube\.com\/shorts\/([\w-]+)/))) target = "youtube://www.youtube.com/shorts/" + m[1];
+else if ((m = url.match(/youtube\.com\/(@[\w.-]+|channel\/[\w-]+|c\/[\w.-]+|user\/[\w.-]+)/))) target = "youtube://www.youtube.com/" + m[1];
+else if (/youtube\.com\/?($|\?)/.test(url)) target = "youtube://";
+if (target) $done({response:{status:302,headers:{Location:target}}});
+else $done({});
