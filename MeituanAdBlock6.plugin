@@ -1,0 +1,26 @@
+#!name=美团去广告
+#!author=ZenmoFeiShi (converted by Muse)
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
+#!tag=去广告
+
+[Rule]
+DOMAIN,shark-mt.meituan.com,REJECT
+DOMAIN,shark-default.meituan.com,REJECT
+DOMAIN,shark-dp.meituan.com,REJECT
+DOMAIN,shark-ps.meituan.com,REJECT
+DOMAIN,shark-wm.sankuai.com,REJECT
+DOMAIN,shark.dianping.com,REJECT
+URL-REGEX,"^http:\/\/103\.37\.155\.60\/fetch",REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告1", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告2", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告3", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告4", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告5", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告6", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告7", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/MT2.js") with tag="美团去广告8", requires_body=true, timeout=10
+
+[Mitm]
+hostname = apimobile.meituan.com, feedguess.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, mop.meituan.com
