@@ -179,7 +179,7 @@ function handleSettingsRequest(url) {
   }
 
   if (/\/unicompure\/save(\?|$)/.test(url)) {
-    const rawBody = ($request && $request.body) || "";
+    const rawBody = (typeof $request!=="undefined" && $request && $request.body) || "";
     const incoming = safeParse(rawBody);
     if (!isPlainObj(incoming)) {
       return $done(jsonResp(200, { ok: false, err: "未收到有效参数" }));
@@ -904,7 +904,7 @@ function cleanMyWallet(obj) {
 }
 
 (function main() {
-  const url = ($request && $request.url) || "";
+  const url = (typeof $request!=="undefined" && $request && $request.url) || "";
   if (!url) return $done({});
 
   // 1. 内置「净化设置」保存/重置/清空账号接口（http-request）

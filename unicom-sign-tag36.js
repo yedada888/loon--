@@ -290,11 +290,11 @@ function findMatchingAccountIndex(accounts, id) {
 
 function handleCapture(cfg) {
   if (!cfg.capture) return $done({});
-  const url = ($request && $request.url) || "";
-  const headers = ($request && $request.headers) || {};
+  const url = (typeof $request!=="undefined" && $request && $request.url) || "";
+  const headers = (typeof $request!=="undefined" && $request && $request.headers) || {};
   const cookie = getHeaderCI(headers, "Cookie", "; ");
   const ua = getHeaderCI(headers, "User-Agent");
-  const body = ($request && $request.body) || "";
+  const body = (typeof $request!=="undefined" && $request && $request.body) || "";
   const isOnline = /\/mobileService\/onLine\.htm(\?|$)/.test(url);
 
   if (isOnline && !/token_online=/.test(body)) {
