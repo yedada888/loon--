@@ -20,5 +20,5 @@ request if ${url} ~= /^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/
 # 信息流
 request if ${url} ~= /^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\?/i then reject_dict(200)
 
-[MITM]
+[Mitm]
 hostname = jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com
