@@ -22,9 +22,9 @@ AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 
 [Script]
-response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\./i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js") with tag="大麦去广告", requires_body=true, timeout=10
-response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js") with tag="大麦更新提示", requires_body=true, timeout=10
-response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\./i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js") with tag="大麦电影广告", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\./i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js", {${hide_home_hotitem}, ${hide_home_hotshow}, ${hide_home_movie_coming}}) with tag="大麦去广告", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js", {${hide_home_hotitem}, ${hide_home_hotshow}, ${hide_home_movie_coming}}) with tag="大麦更新提示", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\./i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Damai-loon.js", {${hide_home_hotitem}, ${hide_home_hotshow}, ${hide_home_movie_coming}}) with tag="大麦电影广告", requires_body=true, timeout=10
 
 [Mitm]
 hostname = acs.m.taobao.com, guide-acs.m.taobao.com, *.gds.alibabadns.com
