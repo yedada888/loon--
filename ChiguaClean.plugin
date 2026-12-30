@@ -1,0 +1,18 @@
+#!name = 51吃瓜/黑料网去广告
+#!desc = 51cg1.com 与 hjw01.com 网页净化：隐藏信息流广告卡、下载弹窗，拦截广告/统计域名
+#!author = Muse
+#!system = iOS,iPadOS
+
+[Rule]
+DOMAIN-SUFFIX,googletagmanager.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,google-analytics.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,smartrecoedge.com,REJECT-NO-DROP
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(?:www\.)?(?:51cg1\.com|hjw01\.com)\//i then request.header.set("Accept-Encoding", "identity")
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:51cg1\.com|hjw01\.com)\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/chigua-clean.js") with tag="51吃瓜/黑料网去广告", requires_body=true, timeout=10
+
+[Mitm]
+hostname = *.51cg1.com, 51cg1.com, *.hjw01.com, hjw01.com
