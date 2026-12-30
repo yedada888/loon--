@@ -1,0 +1,13 @@
+#!name=东财
+#!desc=拦截东方财富 App 开屏/广告（emdcadvertise.eastmoney.com）；纯本地规则，零远程脚本、不上报、不联网；需开启 MITM 并信任证书；规则更新 2026-09-18 16:35
+#!author=FFDNS[https://github.com/Thelongdarkorg/loon-plugins]
+#!icon=https://raw.githubusercontent.com/Thelongdarkorg/loon-plugins/main/icons/eastmoney.jpg
+
+[MITM]
+hostname = emdcadvertise.eastmoney.com, emdcadvertisepj.eastmoney.com, swdlcdn.eastmoney.com
+
+[Rewrite]
+# 东方财富开屏/广告位（核心）
+request if ${url} ~= /^https?:\/\/emdcadvertise(?:pj)?\.eastmoney\.com\/infoService\/v\d/i then reject(200)
+# 广告素材图
+request if ${url} ~= /^https?:\/\/swdlcdn\.eastmoney\.com\/app\/adimg\//i then reject_dict(200)
