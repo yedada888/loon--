@@ -1,0 +1,13 @@
+#!name = 拼多多打卡
+#!desc = 圈X版转换（ZenmoFeiShi v1.2.0），自动获取CK，每日08:18打卡
+#!author = TG@ZenMoFiShi
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/2a/b4/eb2ab478-e2b2-4c85-a238-47cacea5ff80/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg
+
+[Script]
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon.js") with tag="拼多多打卡CK1", requires_body=false
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon.js") with tag="拼多多打卡CK2", requires_body=false
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon.js") with tag="拼多多打卡CK3", requires_body=false
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon.js") with tag="拼多多打卡", timeout=60
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
