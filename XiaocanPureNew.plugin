@@ -118,7 +118,7 @@ request if ${url} ~= /^https?:\/\/web\.xinyifm\.cn\/oss\/xc-app-assets\/images\/
 
 [Script]
 request if ${url} ~= /^https?:\/\/(?:(?:tm\.sigmob\.cn|c\.tobidad\.cn|c\.etoolads\.cn)\/strategy\/|api-access\.pangolin-sdk-toutiao(?:-b|1)?\.com\/api\/ad\/union\/(?:mediation\/exchange|sdk\/get_ads)\/)/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/XiaocanPure.Gate.v13-loon.js") with tag="小蚕开屏收起时机", requires_body=false, timeout=5
-response if ${url} ~= /^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$)/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/XiaocanPure.v17-loon.js") with tag="小蚕去广告", requires_body=true, timeout=8
+response if ${url} ~= /^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?|$)/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/XiaocanPure.v17-loon.js", {${kk}, ${jg}}) with tag="小蚕去广告", requires_body=true, timeout=8
 
 [Mitm]
 hostname = gw.xiaocantech.com, web.xinyifm.cn, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, log-api.pangolin-sdk-toutiao.com, log-api.pangolin-sdk-toutiao-b.com, c.tobidad.cn, c.etoolads.cn, mi.gdt.qq.com, v2.gdt.qq.com, tm.sigmob.cn, adservice.sigmob.cn, dc.sigmob.cn, sdk-api.beizi.biz, sdk-report.beizi.biz, sdkconf.adbiding.com, bid.adbiding.com, sdkconf.buluken.com, bid.buluken.com, mssdk.volces.com, tnc3-alisc1.zijieapi.com, buryingapi.xiaocantech.com, sensorsdata.xiaocanapp.com
