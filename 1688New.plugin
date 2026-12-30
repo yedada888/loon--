@@ -64,5 +64,5 @@ request if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/
 [Script]
 response if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\//i then script("https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.js") with tag="1688净化", requires_body=true, timeout=15
 
-[MitM]
+[Mitm]
 hostname = acs.m.taobao.com.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com

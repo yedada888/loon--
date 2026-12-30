@@ -135,5 +135,5 @@ response if ${url} ~= /^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json
 response if ${url} ~= /^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$)/i then script("https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js") with tag="优酷-预览流去广告", requires_body=true, timeout=10
 response if ${url} ~= /^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)\//i then script("https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js") with tag="优酷-去广告与内容净化", requires_body=true, timeout=10
 
-[MitM]
+[Mitm]
 hostname = yk-ssp.ad.youku.com, ups.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com

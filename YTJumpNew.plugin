@@ -7,5 +7,5 @@
 request if ${url} ~= /^https?:\/\/(www\.|m\.)?youtube\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump-loon.js") with tag="YouTube跳转", timeout=10
 request if ${url} ~= /^https?:\/\/youtu\.be\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump-loon.js") with tag="YouTube跳转短链", timeout=10
 
-[MitM]
+[Mitm]
 hostname = www.youtube.com, m.youtube.com, youtube.com, youtu.be

@@ -39,5 +39,5 @@ request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceRe
 request if ${url} ~= /^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/(?:sys\/(?:(?:homePage|menu)\/contactor\/modules|(?:homePage\/)?common\/modules)|user\/alipay\/)/i then script("https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js") with tag="瑞幸咖啡登录态同步", requires_body=true, timeout=5
 response if ${url} ~= /^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$)/i then script("https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js") with tag="瑞幸咖啡净化", requires_body=true, timeout=10
 
-[MitM]
+[Mitm]
 hostname = capi.lkcoffee.com, capisk.lkcoffee.com, ecapi.lkcoffee.com

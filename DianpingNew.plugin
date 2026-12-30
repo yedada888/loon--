@@ -94,5 +94,5 @@ response if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:
 response if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin/i then script("https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js") with tag="点评-首页金刚区与运营位净化", requires_body=true, timeout=15
 response if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam/i then script("https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js") with tag="点评-去收藏浏览区", requires_body=true, timeout=10
 
-[MitM]
+[Mitm]
 hostname = mapi.dianping.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
