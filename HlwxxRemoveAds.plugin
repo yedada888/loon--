@@ -1,0 +1,30 @@
+#!name = 黑料不打烊净化
+#!author = TG@ZenMoFiShi
+#!update = 2026-12-24
+#!desc = heiliao.com 2026-12 改版适配：关闭 SSP 广告层与广告 SDK，清空 PGX 信息流/详情页/悬浮轮播广告，关闭底部弹窗与首页广告弹窗，隐藏「添加到主屏幕」横幅，清空播放器前后贴与暂停广告，关闭双旦悬浮/弹窗，去除底部FAQ与官方入口文案及文章页官网入口推荐块，屏蔽统计与广告埋点
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?\$/i then request.header.set("Accept-Encoding", "identity")
+request if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/i then request.header.set("Accept-Encoding", "identity")
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/i then request.header.set("Accept-Encoding", "identity")
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?\$/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?\$/i then reject(200)
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?\$/i then reject(200)
+request if ${url} ~= /^https?:\/\/api-ad\d+\.adsdk\d+\.cc/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api-dc2?-prod-\d+\.cyou\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/stats\.kwvprfcr\.xyz/i then reject(200)
+request if ${url} ~= /^https?:\/\/mc\.yandex\.ru/i then reject(200)
+request if ${url} ~= /^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/static\.cloudflareinsights\.com\/beacon/i then reject(200)
+request if ${url} ~= /^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?\$/i then reject(200)
+request if ${url} ~= /^https?:\/\/(?:www\.)?google-analytics\.com\//i then reject(200)
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?\$/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js") with tag="黑料不打烊净化", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js") with tag="黑料不打烊净化", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js") with tag="黑料不打烊净化", requires_body=true, timeout=10
+
+[Mitm]
+hostname = *heiliao*, *hlwxx*, *hlwj*, *hlcx*, *97baoliao*, *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
