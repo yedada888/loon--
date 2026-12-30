@@ -60,9 +60,9 @@ request if ${url} ~= /^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\//i then 
 request if ${url} ~= /^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/)/i then reject(200)
 
 [Script]
-request if ${url} ~= /^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js") with tag="腾讯视频请求去广告", requires_body=true, timeout=10
-response if ${url} ~= /^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js") with tag="腾讯视频二进制去广告", requires_body=true, timeout=10
-response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js") with tag="腾讯视频配置去广告", requires_body=true, timeout=10
+request if ${url} ~= /^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Txvideoad.surge.v1.35-loon.js") with tag="腾讯视频请求去广告", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Txvideoad.surge.v1.35-loon.js") with tag="腾讯视频二进制去广告", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/Txvideoad.surge.v1.35-loon.js") with tag="腾讯视频配置去广告", requires_body=true, timeout=10
 
 [Mitm]
 hostname = i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com

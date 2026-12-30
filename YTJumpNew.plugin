@@ -4,8 +4,8 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2a/6e/2d/2a6e2d1e-9c9a-8f5e-4d3c-2b1a0f9e8d7c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
 
 [Script]
-request if ${url} ~= /^https?:\/\/(www\.|m\.)?youtube\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump.js") with tag="YouTube跳转", timeout=10
-request if ${url} ~= /^https?:\/\/youtu\.be\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump.js") with tag="YouTube跳转短链", timeout=10
+request if ${url} ~= /^https?:\/\/(www\.|m\.)?youtube\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump-loon.js") with tag="YouTube跳转", timeout=10
+request if ${url} ~= /^https?:\/\/youtu\.be\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/ytjump-loon.js") with tag="YouTube跳转短链", timeout=10
 
 [MitM]
 hostname = www.youtube.com, m.youtube.com, youtube.com, youtu.be

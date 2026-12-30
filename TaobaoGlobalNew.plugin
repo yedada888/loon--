@@ -44,9 +44,9 @@ IP-CIDR,155.102.0.0/16,DIRECT,no-resolve
 IP-CIDR,163.181.0.0/16,DIRECT,no-resolve
 
 [Script]
-request if ${url} ~= /^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\//i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js") with tag="淘宝Global去广告设置", requires_body=false, timeout=10
-request if ${url} ~= /^https?:\/\/(?:(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\//i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js") with tag="淘宝Global商品推荐与闪购红包条", requires_body=true, timeout=10
-response if ${url} ~= /^https?:\/\/(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren(?:\.pageback)?|mclaren\.menue\.get)|trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend)\//i then script("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js") with tag="淘宝Global首页与设置入口", requires_body=true, timeout=10
+request if ${url} ~= /^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/TaobaoGlobal.v9-loon.js") with tag="淘宝Global去广告设置", requires_body=false, timeout=10
+request if ${url} ~= /^https?:\/\/(?:(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/TaobaoGlobal.v9-loon.js") with tag="淘宝Global商品推荐与闪购红包条", requires_body=true, timeout=10
+response if ${url} ~= /^https?:\/\/(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren(?:\.pageback)?|mclaren\.menue\.get)|trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend)\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/TaobaoGlobal.v9-loon.js") with tag="淘宝Global首页与设置入口", requires_body=true, timeout=10
 
 [Mitm]
 hostname = guide-acs.m.taobao.com, acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me

@@ -1,3 +1,5 @@
+if(typeof $request==="undefined")globalThis.$request={url:"",method:"GET",headers:{}};
+if(typeof $response==="undefined")globalThis.$response={status:200,headers:{},body:""};
 // 2024-08-20 09:49
 /*需要分流禁用掉 
 ip-cidr, 123.207.209.39/32, reject
