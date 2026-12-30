@@ -32,5 +32,5 @@ request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/album\/hl_card
 # 好运 - 快速咨询
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/overview\?/i then reject_dict(200)
 
-[MitM]
+[Mitm]
 hostname=v0-client-lz.rili.cn, client-lz.rili.cn
