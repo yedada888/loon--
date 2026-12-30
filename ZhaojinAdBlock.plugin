@@ -8,5 +8,5 @@ request if ${url} ~= /^https:\/\/api\.zhaojinapp\.com:8030\/Common\.svc\/APPADSt
 request if ${url} ~= /^https:\/\/api\.zhaojinapp\.com:8030\/Common\.svc\/APPADPopPps/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/i\.zhaojinapp\.com\/Common\/Certificate\/2608260917436161\.jpg(?:\?.*)?$/i then reject_img(200)
 
-[MITM]
+[Mitm]
 hostname = api.zhaojinapp.com, i.zhaojinapp.com

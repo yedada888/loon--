@@ -31,5 +31,5 @@ response if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com:443\/gateway/i then scr
 response if ${url} ~= /^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/didiAds-loon.js") with enable=${didiiuxk_enable}, tag="微信小程序个人中心净化", timeout=60, requires_body=true
 
 
-[MITM]
+[Mitm]
 hostname = res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn

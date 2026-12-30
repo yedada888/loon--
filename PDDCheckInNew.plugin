@@ -9,5 +9,5 @@ request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\//i then script("https
 request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon-loon.js") with tag="拼多多打卡CK3", requires_body=false
 cron "18 8 * * *" then script("https://raw.githubusercontent.com/yedada888/loon--/main/pdddk-loon-loon.js") with tag="拼多多打卡", timeout=60
 
-[MITM]
+[Mitm]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

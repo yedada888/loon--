@@ -6,5 +6,5 @@
 [Script]
 request if ${url} ~= /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i then script("https://raw.githubusercontent.com/yedada888/loon--/main/xjump-loon.js") with tag="X链接跳转App", requires_body=false
 
-[MITM]
+[Mitm]
 hostname = x.com, www.x.com, mobile.x.com, twitter.com, www.twitter.com, mobile.twitter.com

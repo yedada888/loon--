@@ -11,7 +11,7 @@
 #
 # 来源：hub.kel***.one 的「微信公众号去广告」（作者 @RuC6，版本 2026-10-02 13:57:49；
 #       截图中主域被省略号截断，此处照原样标注）
-#       原插件的三段（主机名 / Rules / 复写）已逐条对应到下面的 [MITM] / [Rule] / [Rewrite]，
+#       原插件的三段（主机名 / Rules / 复写）已逐条对应到下面的 [Mitm] / [Rule] / [Rewrite]，
 #       正则、动作、顺序均未改动。原插件为 Surge 写法
 #       「request if ${url} ~= /…/i then reject_dict(200)」，
 #       本仓库译为 Loon 的「正则 reject-dict」（Loon 的 reject-dict 即返回 200 + `{}`）。
@@ -50,5 +50,5 @@ request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|geta
 # 原插件：request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword/i then reject_dict(200)
 
-[MITM]
+[Mitm]
 hostname = mp.weixin.qq.com
