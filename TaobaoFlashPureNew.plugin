@@ -8,6 +8,10 @@
 #!tag = 去广告
 
 [Rule]
+IP-CIDR,114.112.215.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,140.207.190.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,59.82.121.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,140.206.210.0/24,REJECT-NO-DROP,no-resolve
 # v22：拒绝一律用 REJECT-NO-DROP：普通 REJECT 被频繁命中会被 Loon 自动升级成 REJECT-DROP，App 拿不到回应只能干等超时（amdc.m.ele.me 实测一次卡 5.39 秒）
 # 私有长连接与 QUIC：逼核心网关走 HTTPS
 AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT-NO-DROP
