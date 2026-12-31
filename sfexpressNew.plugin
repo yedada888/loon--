@@ -3,7 +3,7 @@
 #!author=MaYIHEI (拆分/Loon 适配: Uu1819)
 
 [Script]
-cron "0 8 * * *" then script("https://raw.githubusercontent.com/yedada888/loon--/main/sfexpress-loon.js") with tag="顺丰速运签到", timeout=120
+cron "45 8 * * *" then script("https://raw.githubusercontent.com/yedada888/loon--/main/sfexpress-loon.js") with tag="顺丰速运签到", timeout=120
 request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-member\/member\/app\/user\/universalSign/i then script("https://raw.githubusercontent.com/yedada888/loon--/main/sfexpress-loon.js") with tag="顺丰速运签到 Cookie", requires_body=true
 
 [Mitm]
