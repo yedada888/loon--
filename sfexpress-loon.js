@@ -1,5 +1,3 @@
-if(typeof $request==="undefined")globalThis.$request={url:"",method:"GET",headers:{}};
-if(typeof $response==="undefined")globalThis.$response={status:200,headers:{},body:""};
 /**
  * 顺丰速运 · 顺丰速运 App 会员每日签到 + 积分任务
  *
