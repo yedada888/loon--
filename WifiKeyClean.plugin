@@ -1,0 +1,50 @@
+#!name = WiFi万能钥匙去广告
+#!desc = 拦截开屏/信息流广告SDK：广点通、穿山甲、百度、阿里tanx、快手、Sigmob及万能钥匙自有广告域名
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/57/34/81/57348145-2ce1-de06-eea8-ca656bc1ebb0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+#!tag = 去广告
+
+[Rule]
+# 万能钥匙自有广告域名
+DOMAIN-SUFFIX,wkanx.com,REJECT
+DOMAIN-SUFFIX,ttwifi.net,REJECT
+DOMAIN,ios-wsba.51y5.net,REJECT
+DOMAIN,dcmdae.51y5.net,REJECT
+DOMAIN,dcmdaa.51y5.net,REJECT
+DOMAIN,dc.51y5.net,REJECT
+DOMAIN,kepler.51y5.net,REJECT
+DOMAIN,taichi.51y5.net,REJECT
+DOMAIN,config.51y5.net,REJECT
+DOMAIN,ios-dc.51y5.net,REJECT
+DOMAIN-SUFFIX,y5kfpt.com,REJECT
+DOMAIN,cds.wifi188.com,REJECT
+# 聚合广告SDK
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN,mssdk.volces.com,REJECT
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,bgg.baidu.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN,gma.alicdn.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,kuaizi.cn,REJECT
+DOMAIN-SUFFIX,voiceads.cn,REJECT
+DOMAIN-SUFFIX,aiyituo.com,REJECT
+DOMAIN-SUFFIX,9zas5.com,REJECT
+DOMAIN-SUFFIX,zztfly.com,REJECT
+DOMAIN-SUFFIX,ytj9999.com,REJECT
+DOMAIN-SUFFIX,jzj9999.com,REJECT
+DOMAIN-SUFFIX,coolpush.cn,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/cds\.wifi188\.com\/feeds\.sec/i then reject_dict(200)
+
+[Mitm]
+hostname = cds.wifi188.com
