@@ -1,0 +1,78 @@
+#!name = WiFi万能钥匙去广告
+#!desc = 拦截开屏/信息流广告：广点通、穿山甲、万能钥匙自有广告域名
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/57/34/81/57348145-2ce1-de06-eea8-ca656bc1ebb0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+#!tag = 去广告
+
+[Rule]
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,bgg.baidu.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN-SUFFIX,wkanx.com,REJECT
+DOMAIN,ios-wsba.51y5.net,REJECT
+DOMAIN,dcmdae.51y5.net,REJECT
+DOMAIN,dcmdaa.51y5.net,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN,mssdk.volces.com,REJECT
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,cds.wifi188.com,REJECT
+DOMAIN,dc.51y5.net,REJECT
+DOMAIN-SUFFIX,y5kfpt.com,REJECT
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT
+DOMAIN-KEYWORD,app.51y5.net,REJECT
+DOMAIN-KEYWORD,apiinit.amap.com,REJECT
+DOMAIN-KEYWORD,c.51y5.net,REJECT
+DOMAIN-KEYWORD,msg.push.51y5.net,REJECT
+DOMAIN-KEYWORD,a.wkanx.com,REJECT
+DOMAIN-KEYWORD,c.wkanx.com,REJECT
+DOMAIN-KEYWORD,c1.wkanx.com,REJECT
+DOMAIN-KEYWORD,ap.51y5.net,REJECT
+DOMAIN-KEYWORD,dc.51y5.net,REJECT
+DOMAIN-KEYWORD,push-dc.51y5.net,REJECT
+DOMAIN-KEYWORD,news-log.51y5.net,REJECT
+DOMAIN-KEYWORD,login.push.51y5.net,REJECT
+DOMAIN-KEYWORD,news.51y5.net,REJECT
+DOMAIN-KEYWORD,cds.51y5.net,REJECT
+DOMAIN-KEYWORD,insurance.lianwifi.com,REJECT
+DOMAIN-KEYWORD,config.51y5.net,REJECT
+DOMAIN-KEYWORD,static.wkanx.com,REJECT
+DOMAIN-KEYWORD,config.y5en.com,REJECT
+DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT
+DOMAIN,taichi.51y5.net,REJECT
+DOMAIN-SUFFIX,voiceads.cn,REJECT
+DOMAIN,kepler.51y5.net,REJECT
+DOMAIN,api.ttwifi.net,REJECT
+DOMAIN,ios-init.51y5.net,REJECT
+DOMAIN,imgalgo.elemecdn.com,REJECT
+DOMAIN-SUFFIX,51y5.net,REJECT
+DOMAIN-SUFFIX,wkanx.com,REJECT
+DOMAIN-SUFFIX,ttwifi.net,REJECT
+IP-CIDR,211.95.51.0/24,REJECT-DROP,no-resolve
+IP-CIDR,139.227.230.0/24,REJECT-DROP,no-resolve
+IP-CIDR,110.76.3.0/24,REJECT-DROP,no-resolve
+DOMAIN-SUFFIX,alibabachengdun.com,REJECT
+DOMAIN-SUFFIX,aliapp.org,REJECT
+
+DOMAIN-SUFFIX,aiyituo.com,REJECT
+DOMAIN-SUFFIX,9zas5.com,REJECT
+IP-CIDR,157.148.61.0/24,REJECT-DROP,no-resolve
+IP-CIDR,157.255.191.0/24,REJECT-DROP,no-resolve
+DOMAIN-SUFFIX,zztfly.com,REJECT
+
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN,gma.alicdn.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,kuaizi.cn,REJECT
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/cds\.wifi188\.com\/feeds\.sec/i then reject_dict(200)
+
+[Mitm]
+hostname = cds.wifi188.com
